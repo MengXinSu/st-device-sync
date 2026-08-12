@@ -1,0 +1,7 @@
+{
+    "name": "device-sync",
+    "display_name": "设备数据直传",
+    "version": "1.0.0",
+    "authors": ["梦新"],
+    "js": "index.js"
+}

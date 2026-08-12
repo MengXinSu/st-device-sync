@@ -1,0 +1,8 @@
+{
+    "name": "sillytavern-device-sync",
+    "version": "1.0.0",
+    "description": "酒馆跨设备 data 直传插件（发送端/接收端，局域网，谁新谁赢合并）",
+    "main": "server-plugin/index.mjs",
+    "license": "CC-BY-NC-SA-4.0",
+    "author": "梦新"
+}
