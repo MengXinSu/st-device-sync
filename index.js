@@ -1,11 +1,10 @@
 /**
  * 设备数据直传 —— 客户端扩展
  * 局域网内：发送端 → 接收端 直传 data 数据（谁新谁赢合并）
- * 面板挂载在 扩展设置 里。
+ * 面板为酒馆同款 inline-drawer 折叠块，挂在扩展设置里。
  */
 
 const toastr = globalThis.toastr;
-
 const API_BASE = '/api/plugins/device-sync';
 
 let csrfToken = null;
@@ -36,41 +35,48 @@ let pollTimer = null;
 
 function html() {
     return `
-    <div id="device_sync_panel" style="padding: 8px 12px;">
-        <h4 style="margin: 4px 0 8px;">设备数据直传（局域网）</h4>
-        <div id="ds_local_ip" style="color:#888;font-size:12px;margin-bottom:10px;">本机地址：检测中…</div>
-
-        <div style="margin-bottom:10px;">
-            <label style="margin-right:14px;"><input type="radio" name="ds_mode" value="send" checked> 发送端（我有数据，发给另一台）</label>
-            <label><input type="radio" name="ds_mode" value="receive"> 接收端（我要收数据）</label>
+    <div id="device_sync_drawer" class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b>设备数据直传</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
         </div>
+        <div class="inline-drawer-content">
+            <div style="padding: 8px 0;">
+                <div id="ds_local_ip" style="color:#888;font-size:12px;margin-bottom:10px;">本机地址：检测中…</div>
 
-        <div id="ds_send_box">
-            <div style="margin-bottom:6px;">
-                接收端地址 <input id="ds_peer" type="text" placeholder="如 192.168.1.5:8000" style="width:180px;">
-            </div>
-            <div style="margin-bottom:6px;">
-                确认码 <input id="ds_code" type="text" placeholder="4 位数字" maxlength="4" style="width:70px;">
-                <span style="color:#888;font-size:12px;">（接收端界面会显示）</span>
-            </div>
-            <div style="margin-bottom:6px;font-size:12px;color:#888;">
-                <input type="checkbox" id="ds_use_auth"> 接收端开了登录密码
-                <span id="ds_auth_box" style="display:none;">
-                    <input id="ds_auth_user" type="text" placeholder="用户名" style="width:90px;">
-                    <input id="ds_auth_pass" type="password" placeholder="密码" style="width:90px;">
-                </span>
-            </div>
-            <button id="ds_send_btn" class="menu_button">开始传输</button>
-            <div id="ds_send_status" style="margin-top:8px;font-size:13px;"></div>
-            <div id="ds_bar_bg" style="display:none;height:10px;background:#333;border-radius:5px;margin-top:6px;overflow:hidden;">
-                <div id="ds_bar" style="height:100%;width:0;background:#5a9b5a;transition:width .3s;"></div>
-            </div>
-        </div>
+                <div style="margin-bottom:10px;">
+                    <label style="margin-right:14px;"><input type="radio" name="ds_mode" value="send" checked> 发送端（我有数据，发给另一台）</label>
+                    <label><input type="radio" name="ds_mode" value="receive"> 接收端（我要收数据）</label>
+                </div>
 
-        <div id="ds_recv_box" style="display:none;">
-            <button id="ds_gen_btn" class="menu_button">生成确认码</button>
-            <div id="ds_code_display" style="margin:8px 0;font-size:22px;font-weight:bold;letter-spacing:6px;display:none;"></div>
-            <div id="ds_recv_status" style="font-size:13px;color:#888;"></div>
+                <div id="ds_send_box">
+                    <div style="margin-bottom:6px;">
+                        接收端地址 <input id="ds_peer" type="text" placeholder="如 192.168.1.5:8000" style="width:180px;">
+                    </div>
+                    <div style="margin-bottom:6px;">
+                        确认码 <input id="ds_code" type="text" placeholder="4 位数字" maxlength="4" style="width:70px;">
+                        <span style="color:#888;font-size:12px;">（接收端界面会显示）</span>
+                    </div>
+                    <div style="margin-bottom:6px;font-size:12px;color:#888;">
+                        <input type="checkbox" id="ds_use_auth"> 接收端开了登录密码
+                        <span id="ds_auth_box" style="display:none;">
+                            <input id="ds_auth_user" type="text" placeholder="用户名" style="width:90px;">
+                            <input id="ds_auth_pass" type="password" placeholder="密码" style="width:90px;">
+                        </span>
+                    </div>
+                    <button id="ds_send_btn" class="menu_button">开始传输</button>
+                    <div id="ds_send_status" style="margin-top:8px;font-size:13px;"></div>
+                    <div id="ds_bar_bg" style="display:none;height:10px;background:#333;border-radius:5px;margin-top:6px;overflow:hidden;">
+                        <div id="ds_bar" style="height:100%;width:0;background:#5a9b5a;transition:width .3s;"></div>
+                    </div>
+                </div>
+
+                <div id="ds_recv_box" style="display:none;">
+                    <button id="ds_gen_btn" class="menu_button">生成确认码</button>
+                    <div id="ds_code_display" style="margin:8px 0;font-size:22px;font-weight:bold;letter-spacing:6px;display:none;"></div>
+                    <div id="ds_recv_status" style="font-size:13px;color:#888;"></div>
+                </div>
+            </div>
         </div>
     </div>`;
 }
