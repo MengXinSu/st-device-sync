@@ -9,7 +9,7 @@ export const info = {
     description: '局域网内发送端/接收端直传酒馆 data 数据，谁新谁赢合并，4 位确认码防误传',
 };
 
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const pluginDir = path.dirname(fileURLToPath(import.meta.url));
 const settingsPath = path.join(pluginDir, 'settings.json');
 

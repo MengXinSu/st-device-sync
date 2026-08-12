@@ -42,7 +42,7 @@ function html() {
         </div>
         <div class="inline-drawer-content">
             <div style="padding: 8px 0;">
-                <div id="ds_local_ip" style="color:#888;font-size:12px;margin-bottom:10px;">本机地址：检测中…</div>
+                <div id="ds_local_ip" style="color:#888;font-size:12px;margin-bottom:10px;">本机地址格式：http://局域网ip:8000（发送端填接收端的局域网 IP）</div>
 
                 <div style="margin-bottom:10px;">
                     <label style="margin-right:14px;"><input type="radio" name="ds_mode" value="send" checked> 发送端（我有数据，发给另一台）</label>
@@ -83,15 +83,6 @@ function html() {
 
 function $(selector) { return globalThis.jQuery(selector); }
 
-async function refreshIp() {
-    try {
-        const info = await api('GET', '/info');
-        $('#ds_local_ip').text(`本机地址：http://${info.ips?.[0] || '未知'}:${location.port || 8000}（发送端填写这个）`);
-    } catch {
-        $('#ds_local_ip').text('本机地址：无法获取');
-    }
-}
-
 function pollProgress() {
     clearInterval(pollTimer);
     pollTimer = setInterval(async () => {
@@ -130,7 +121,6 @@ function init() {
     const wrap = document.createElement('div');
     wrap.innerHTML = html();
     host.appendChild(wrap);
-    refreshIp();
 
     $('input[name="ds_mode"]').on('change', function () {
         const send = $('input[name="ds_mode"]:checked').val() === 'send';
